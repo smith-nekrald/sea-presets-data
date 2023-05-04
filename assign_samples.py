@@ -1,4 +1,4 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 
 import os
 
@@ -49,19 +49,23 @@ for dirname in os.listdir("./"):
             raise RuntimeError("Unknown length!")
 
         if "maersk" in dirname:
-            if ports <= 30:
-                assign_samples(dirname, 50)
+            if vessels <= 3:
+                assign_samples(dirname, 25)
+            elif vessels <= 4:
+                assign_samples(dirname, 12)
             else:
                 assign_samples(dirname, 1)
+
         elif "simple" in dirname:
             assign_samples(dirname, 50)
+
         elif "artificial" in dirname:
             if ports <= 20:
                 if "slow" in dirname:
-                    assign_samples(dirname, 10)
+                    assign_samples(dirname, 12)
                 else:
                     assign_samples(dirname, 50)
-            elif ports > 20 :
+            elif ports > 20:
                 assign_samples(dirname, 1)
             else:
                 raise RuntimeError("Unknown situation: artificial dirname.")
