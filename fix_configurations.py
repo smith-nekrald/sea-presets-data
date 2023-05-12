@@ -53,6 +53,21 @@ def assign_itinerary_selection(dirname: str, selection_ratio: float, forward_loo
             fconf.write(line)
 
 
+def rename_linear_multiplier(dirname):
+    lines = list()
+    with open(os.path.join(dirname, "config.txt"), "r") as fconf:
+        for line in fconf:
+            if "MAGIC_LINEAR_MULTIPLIER" in line:
+                splitted = line.strip().split()
+                splitted[0] = 'LINEAR_MULTIPLIER'
+                line = " ".join(splitted) + "\n"
+            lines.append(line)
+
+    with open(os.path.join(dirname, "config.txt"), "w") as fconf:
+        for line in lines:
+            fconf.write(line)
+
+
 def prolong_set(dirname):
     lines = list()
     with open(os.path.join(dirname, "config.txt"), "r") as fconf:
@@ -68,7 +83,7 @@ def prolong_set(dirname):
             fconf.write(line)
 
 
-def adjust_maersk(dirname):
+def adjust_common_maersk(dirname):
     lines = list()
     with open(os.path.join(dirname, "config.txt"), "r") as fconf:
         prev_one_liner: Optional[str] = None
@@ -81,57 +96,90 @@ def adjust_maersk(dirname):
             if "LONG_SHOW_MIN_PROBA" in line:
                 splitted[1] = str(0.9)
             if "SPOT_SHOW_MIN_PROBA" in line:
-                splitted[1] = str(0.6)
+                splitted[1] = str(0.9)
             if "SPOT_SHOW_MAX_PROBA" in line:
-                splitted[1] = str(0.8)
+                splitted[1] = str(0.95)
             if "DECLINE_COST_RATIO" in line:
-                splitted[1] = str(10.)
+                splitted[1] = str(8.)
             if "HIRING_LOWER" in line:
-                splitted[1] = str(40.)
+                splitted[1] = str(20.)
             if "HIRING_UPPER" in line:
-                splitted[1] = str(60.)
+                splitted[1] = str(30.)
             if "OFF_HIRING_LOWER" in line:
-                splitted[1] = str(40.)
+                splitted[1] = str(20.)
             if "OFF_HIRING_UPPER" in line:
-                splitted[1] = str(60.)
+                splitted[1] = str(30.)
             if "LONG_RETURN_RATIO" in line:
-                splitted[1] = str(0.5)
+                splitted[1] = str(0.3)
             if "SPOT_RETURN_RATIO" in line:
-                splitted[1] = str(0.8)
-            if "MAGIC_LINEAR_MULTIPLIER" in line:
-                splitted[1] = str(3.0)
+                splitted[1] = str(0.9)
+            if "MAX_ALLOTMENT_ENTRIES_PER_ITINERARY" in line:
+                splitted[1] = str(5)
+            if "MIN_ALLOTMENT_ENTRIES_PER_ITINERARY" in line:
+                splitted[1] = str(2)
+            if "ALLOTMENT_PRICE_FLUCTUATION_MIN" in line:
+                splitted[1] = str(0.)
+            if "ALLOTMENT_PRICE_FLUCTUATION_MAX" in line:
+                splitted[1] = str(5.)
+            if "HIRING_ADJUST_COEF" in line:
+                splitted[1] = str(0.2)
+            if "COST_PER_MILE" in line:
+                splitted[1] = str(0.2)
+            line = " ".join(splitted) + "\n"
+            lines.append(line)
+    with open(os.path.join(dirname, "config.txt"), "w") as fconf:
+        for line in lines:
+            fconf.write(line)
+
+
+def adjust_linear_maersk(dirname):
+    lines = list()
+    with open(os.path.join(dirname, "config.txt"), "r") as fconf:
+        prev_one_liner: Optional[str] = None
+        for index, line in enumerate(fconf):
+            splitted = line.strip().split()
+            if len(splitted) == 1:
+                prev_one_liner = splitted[0]
+
+            if "SENSITIVITY_RATIO_POWER" in line:
+                splitted[1] = str(0.03)
+
+            spot_capacity_div = 1.
 
             if index == 19 and prev_one_liner == 'CAPACITY_SPOT_GEOGRAPHY_COEFF':
-                splitted[0] = str(0.2)
-                splitted[1] = str(0.4)
+                splitted[0] = str(0.15 / spot_capacity_div)
+                splitted[1] = str(0.2 / spot_capacity_div)
 
             if index == 20 and prev_one_liner == 'CAPACITY_SPOT_GEOGRAPHY_COEFF':
-                splitted[0] = str(0.1)
-                splitted[1] = str(0.2)
+                splitted[0] = str(0.1 / spot_capacity_div )
+                splitted[1] = str(0.05 / spot_capacity_div)
 
             if index == 23 and prev_one_liner == 'CAPACITY_LONG_GEOGRAPHY_COEFF':
-                splitted[0] = str(0.6)
-                splitted[1] = str(2.0)
+                splitted[0] = str(0.7)
+                splitted[1] = str(2.1)
 
             if index == 24 and prev_one_liner == 'CAPACITY_LONG_GEOGRAPHY_COEFF':
-                splitted[0] = str(0.5)
-                splitted[1] = str(0.6)
-
-            if index == 11 and prev_one_liner == 'PRICING_SPOT_GEOGRAPHY_COEFF':
                 splitted[0] = str(0.8)
-                splitted[1] = str(0.5)
-
-            if index == 12 and prev_one_liner == 'PRICING_SPOT_GEOGRAPHY_COEFF':
-                splitted[0] = str(10.0)
                 splitted[1] = str(0.9)
 
+            k_scale = 0.5
+
+            if index == 11 and prev_one_liner == 'PRICING_SPOT_GEOGRAPHY_COEFF':
+                splitted[0] = str(2.1 * k_scale)
+                splitted[1] = str(8.3 * k_scale)
+
+            if index == 12 and prev_one_liner == 'PRICING_SPOT_GEOGRAPHY_COEFF':
+                splitted[0] = str(1.9 * k_scale)
+                splitted[1] = str(2.3 * k_scale)
+
+            k_scale = 0.1
             if index == 15 and prev_one_liner == 'PRICING_LONG_GEOGRAPHY_COEFF':
-                splitted[0] = str(0.9)
-                splitted[1] = str(0.6)
+                splitted[0] = str(2.0 * k_scale)
+                splitted[1] = str(8.2 * k_scale)
 
             if index == 16 and prev_one_liner == 'PRICING_LONG_GEOGRAPHY_COEFF':
-                splitted[0] = str(10.1)
-                splitted[1] = str(1.0)
+                splitted[0] = str(1.8 * k_scale)
+                splitted[1] = str(2.2 * k_scale)
 
             line = " ".join(splitted) + "\n"
             lines.append(line)
@@ -140,6 +188,56 @@ def adjust_maersk(dirname):
             fconf.write(line)
 
 
+def adjust_exponential_maersk(dirname):
+    lines = list()
+    with open(os.path.join(dirname, "config.txt"), "r") as fconf:
+        prev_one_liner: Optional[str] = None
+        for index, line in enumerate(fconf):
+            splitted = line.strip().split()
+            if len(splitted) == 1:
+                prev_one_liner = splitted[0]
+            if "SENSITIVITY_RATIO_POWER" in line:
+                splitted[1] = str(0.1)
+
+            if index == 19 and prev_one_liner == 'CAPACITY_SPOT_GEOGRAPHY_COEFF':
+                splitted[0] = str(0.15)
+                splitted[1] = str(0.3)
+
+            if index == 20 and prev_one_liner == 'CAPACITY_SPOT_GEOGRAPHY_COEFF':
+                splitted[0] = str(0.1)
+                splitted[1] = str(0.05)
+
+            if index == 23 and prev_one_liner == 'CAPACITY_LONG_GEOGRAPHY_COEFF':
+                splitted[0] = str(0.7)
+                splitted[1] = str(2.1)
+
+            if index == 24 and prev_one_liner == 'CAPACITY_LONG_GEOGRAPHY_COEFF':
+                splitted[0] = str(0.8)
+                splitted[1] = str(0.9)
+
+            k_scale = 100
+
+            if index == 11 and prev_one_liner == 'PRICING_SPOT_GEOGRAPHY_COEFF':
+                splitted[0] = str(2.1 * k_scale)
+                splitted[1] = str(8.3 * k_scale)
+
+            if index == 12 and prev_one_liner == 'PRICING_SPOT_GEOGRAPHY_COEFF':
+                splitted[0] = str(1.9 * k_scale)
+                splitted[1] = str(2.3 * k_scale)
+
+            if index == 15 and prev_one_liner == 'PRICING_LONG_GEOGRAPHY_COEFF':
+                splitted[0] = str(2.0 * k_scale)
+                splitted[1] = str(8.2 * k_scale)
+
+            if index == 16 and prev_one_liner == 'PRICING_LONG_GEOGRAPHY_COEFF':
+                splitted[0] = str(1.8 * k_scale)
+                splitted[1] = str(2.2 * k_scale)
+
+            line = " ".join(splitted) + "\n"
+            lines.append(line)
+    with open(os.path.join(dirname, "config.txt"), "w") as fconf:
+        for line in lines:
+            fconf.write(line)
 
 
 script_path = pathlib.Path(__file__)
@@ -152,8 +250,14 @@ for directory in os.listdir(script_root):
         ports = int(tokens[3])
         vessels = int(tokens[5])
 
+        rename_linear_multiplier(dirname)
+
         if "maersk" in dirname:
-            adjust_maersk(dirname)
+            adjust_common_maersk(dirname)
+            if "linear" in dirname:
+                adjust_linear_maersk(dirname)
+            if "exponential" in dirname:
+                adjust_exponential_maersk(dirname)
 
         if "maersk" in dirname:
             prolong_set(dirname)
