@@ -197,11 +197,11 @@ def adjust_exponential_maersk(dirname):
             if len(splitted) == 1:
                 prev_one_liner = splitted[0]
             if "SENSITIVITY_RATIO_POWER" in line:
-                splitted[1] = str(0.1)
+                splitted[1] = str(0.01)
 
             if index == 19 and prev_one_liner == 'CAPACITY_SPOT_GEOGRAPHY_COEFF':
                 splitted[0] = str(0.15)
-                splitted[1] = str(0.3)
+                splitted[1] = str(0.2)
 
             if index == 20 and prev_one_liner == 'CAPACITY_SPOT_GEOGRAPHY_COEFF':
                 splitted[0] = str(0.1)
@@ -215,8 +215,7 @@ def adjust_exponential_maersk(dirname):
                 splitted[0] = str(0.8)
                 splitted[1] = str(0.9)
 
-            k_scale = 100
-
+            k_scale = 0.25
             if index == 11 and prev_one_liner == 'PRICING_SPOT_GEOGRAPHY_COEFF':
                 splitted[0] = str(2.1 * k_scale)
                 splitted[1] = str(8.3 * k_scale)
@@ -225,6 +224,7 @@ def adjust_exponential_maersk(dirname):
                 splitted[0] = str(1.9 * k_scale)
                 splitted[1] = str(2.3 * k_scale)
 
+            k_scale = 0.05
             if index == 15 and prev_one_liner == 'PRICING_LONG_GEOGRAPHY_COEFF':
                 splitted[0] = str(2.0 * k_scale)
                 splitted[1] = str(8.2 * k_scale)
