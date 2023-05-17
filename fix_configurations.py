@@ -53,18 +53,6 @@ def assign_itinerary_selection(dirname: str, selection_ratio: float, forward_loo
             fconf.write(line)
 
 
-def fix_linear_multiplier(dirname):
-    lines = list()
-    with open(os.path.join(dirname, "config.txt"), "r") as fconf:
-        for line in fconf:
-            if "LINEAR_MULTIPLIER" in line:
-                continue
-            lines.append(line)
-
-    with open(os.path.join(dirname, "config.txt"), "w") as fconf:
-        for line in lines:
-            fconf.write(line)
-
 
 def prolong_set(dirname):
     lines = list()
@@ -217,6 +205,26 @@ def adjust_pricing_scales(dirname, k_spot, k_long, sense_power):
             fconf.write(line)
 
 
+def enchance_drift(dirname, range_min: float, range_max: float):
+    lines = list()
+    with open(os.path.join(dirname, "config.txt"), "r") as fconf:
+        prev_one_liner: Optional[str] = None
+        for index, line in enumerate(fconf):
+            splitted = line.strip().split()
+            if len(splitted) == 1:
+                prev_one_liner = splitted[0]
+            if "RANGE_MIN" in line:
+                splitted[1] = str(range_min)
+            if "RANGE_MAX" in line:
+                splitted[1] = str(range_max)
+            line = " ".join(splitted) + "\n"
+            lines.append(line)
+    with open(os.path.join(dirname, "config.txt"), "w") as fconf:
+        for line in lines:
+            fconf.write(line)
+
+
+
 script_path = pathlib.Path(__file__)
 script_root = str(script_path.parent)
 
@@ -227,7 +235,7 @@ for directory in os.listdir(script_root):
         ports = int(tokens[3])
         vessels = int(tokens[5])
 
-        fix_linear_multiplier(dirname)
+        enchance_drift(dirname, 0.5, 5.0)
 
         adjust_common(dirname)
         if "linear" in dirname:
