@@ -205,7 +205,9 @@ def adjust_pricing_scales(dirname, k_spot, k_long, sense_power):
             fconf.write(line)
 
 
-def enchance_drift(dirname, range_min: float, range_max: float):
+def enchance_drift(dirname, range_min: float, range_max: float,
+        brownian_on: int, brownian_scale: float, brownian_drift: float,
+        autoreg_on: int, autoreg_ar: float, autoreg_ma: float):
     lines = list()
     with open(os.path.join(dirname, "config.txt"), "r") as fconf:
         prev_one_liner: Optional[str] = None
@@ -213,10 +215,26 @@ def enchance_drift(dirname, range_min: float, range_max: float):
             splitted = line.strip().split()
             if len(splitted) == 1:
                 prev_one_liner = splitted[0]
+
             if "RANGE_MIN" in line:
                 splitted[1] = str(range_min)
             if "RANGE_MAX" in line:
                 splitted[1] = str(range_max)
+
+            if "USE_BROWNIAN_MOTION" in line:
+                splitted[1] = str(brownian_on)
+            if "BROWNIAN_SCALE" in line:
+                splitted[1] = str(brownian_scale)
+            if "BROWNIAN_DRIFT" in line:
+                splitted[1] = str(brownian_drift)
+
+            if "USE_AUTOREGRESSIVE" in line:
+                splitted[1] = str(autoreg_on)
+            if "AUTOREGRESSIVE_AR" in line:
+                splitted[1] = str(autoreg_ar)
+            if "AUTOREGRESSIVE_MA" in line:
+                splitted[1] = str(autoreg_ma)
+
             line = " ".join(splitted) + "\n"
             lines.append(line)
     with open(os.path.join(dirname, "config.txt"), "w") as fconf:
@@ -235,7 +253,7 @@ for directory in os.listdir(script_root):
         ports = int(tokens[3])
         vessels = int(tokens[5])
 
-        enchance_drift(dirname, 0.5, 5.0)
+        enchance_drift(dirname, 0.16, 6.0, 1, 0.5, 0.2, 1, 0.65, 0.55)
 
         adjust_common(dirname)
         if "linear" in dirname:
