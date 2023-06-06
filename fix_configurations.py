@@ -303,14 +303,14 @@ for directory in os.listdir(script_root):
                 assign_samples(dirname, 1)
 
         elif "simple" in dirname:
-            assign_samples(dirname, 50)
+            assign_samples(dirname, 25)
 
         elif "artificial" in dirname:
             if ports <= 20:
                 if "slow" in dirname:
                     assign_samples(dirname, 12)
                 else:
-                    assign_samples(dirname, 50)
+                    assign_samples(dirname, 25)
             elif ports > 20:
                 assign_samples(dirname, 1)
             else:
