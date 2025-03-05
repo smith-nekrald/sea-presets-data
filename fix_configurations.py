@@ -303,19 +303,19 @@ for directory in os.listdir(script_root):
 
         adjust_common(folder_address)
         if "linear" in directory:
-            adjust_pricing_scales(folder_address, 0.5, 0.1, 0.03)
+            adjust_pricing_scales(folder_address, 0.2, 0.15, 0.03)
             if "20_vessels_36" in directory:
-                adjust_pricing_scales(folder_address, 0.5, 0.5, 0.03)
+                adjust_pricing_scales(folder_address, 0.5, 0.45, 0.03)
         if "exponential" in directory:
-            adjust_pricing_scales(folder_address, 0.25, 0.05, 0.01)
+            adjust_pricing_scales(folder_address, 0.2, 0.15, 0.01)
             if "simple" in directory:
-                adjust_pricing_scales(folder_address, 0.5, 0.1, 0.01)
+                adjust_pricing_scales(folder_address, 0.5, 0.45, 0.01)
                 adjust_cost(folder_address, 0.1, 0.05)
             if "artificial" in directory:
-                adjust_pricing_scales(folder_address, 0.5, 0.1, 0.05)
+                adjust_pricing_scales(folder_address, 0.5, 0.45, 0.05)
                 adjust_cost(folder_address, 0.1, 0.03)
                 if "20_vessels_36" in directory:
-                    adjust_pricing_scales(folder_address, 1, 1, 0.15)
+                    adjust_pricing_scales(folder_address, 1.1, 1, 0.15)
                     adjust_cost(folder_address, 0.1, 0.01)
                     adjust_large(folder_address)
 
