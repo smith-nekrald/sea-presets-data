@@ -112,13 +112,13 @@ def adjust_common(directory_address: str) -> None:
             if "DECLINE_COST_RATIO" in line:
                 splitted[1] = str(8.)
             if "HIRING_LOWER" in line:
-                splitted[1] = str(20.)
+                splitted[1] = str(50.)
             if "HIRING_UPPER" in line:
-                splitted[1] = str(30.)
+                splitted[1] = str(100.)
             if "OFF_HIRING_LOWER" in line:
-                splitted[1] = str(20.)
-            if "OFF_HIRING_UPPER" in line:
                 splitted[1] = str(30.)
+            if "OFF_HIRING_UPPER" in line:
+                splitted[1] = str(60.)
             if "LONG_RETURN_RATIO" in line:
                 splitted[1] = str(0.3)
             if "SPOT_RETURN_RATIO" in line:
@@ -132,7 +132,7 @@ def adjust_common(directory_address: str) -> None:
             if "ALLOTMENT_PRICE_FLUCTUATION_MAX" in line:
                 splitted[1] = str(5.)
             if "HIRING_ADJUST_COEF" in line:
-                splitted[1] = str(0.2)
+                splitted[1] = str(2)
             if "COST_PER_MILE" in line:
                 splitted[1] = str(0.2)
             line = " ".join(splitted) + "\n"
@@ -179,7 +179,7 @@ def adjust_large(directory_address: str) -> None:
             file_config.write(line)
 
 
-def adjust_cost(directory_address: str, hiring_adjust: float, cost_per_mile: float) -> None:
+def adjust_cost(directory_address: str, hiring_adjust: float, cost_per_mile: Optional[float]) -> None:
     lines: list[str] = list()
     config_address: str = os.path.join(directory_address, "config.txt")
     file_config: TextIO
@@ -190,9 +190,9 @@ def adjust_cost(directory_address: str, hiring_adjust: float, cost_per_mile: flo
             splitted: list[str] = line.strip().split()
             if len(splitted) == 1:
                 prev_one_liner: str = splitted[0]
-            if "HIRING_ADJUST_COEF" in line:
+            if "HIRING_ADJUST_COEF" in line and hiring_adjust:
                 splitted[1] = str(hiring_adjust)
-            if "COST_PER_MILE" in line:
+            if "COST_PER_MILE" in line and cost_per_mile is not None:
                 splitted[1] = str(cost_per_mile)
             line = " ".join(splitted) + "\n"
             lines.append(line)
@@ -300,8 +300,8 @@ for directory in os.listdir(script_root):
         vessels: int = int(tokens[5])
 
         enchance_drift(folder_address, 0.16, 6.0, 1, 0.5, 0.2, 1, 0.65, 0.55)
-
         adjust_common(folder_address)
+
         if "linear" in directory:
             adjust_pricing_scales(folder_address, 0.2, 0.15, 0.03)
             if "20_vessels_36" in directory:
@@ -310,13 +310,13 @@ for directory in os.listdir(script_root):
             adjust_pricing_scales(folder_address, 0.2, 0.15, 0.01)
             if "simple" in directory:
                 adjust_pricing_scales(folder_address, 0.5, 0.45, 0.01)
-                adjust_cost(folder_address, 0.1, 0.05)
+                adjust_cost(folder_address, 3, 0.05)
             if "artificial" in directory:
                 adjust_pricing_scales(folder_address, 0.5, 0.45, 0.05)
-                adjust_cost(folder_address, 0.1, 0.03)
+                adjust_cost(folder_address, 3, 0.03)
                 if "20_vessels_36" in directory:
                     adjust_pricing_scales(folder_address, 1.1, 1, 0.15)
-                    adjust_cost(folder_address, 0.1, 0.01)
+                    adjust_cost(folder_address, 3, 0.01)
                     adjust_large(folder_address)
 
 
