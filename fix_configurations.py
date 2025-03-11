@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from typing import TextIO
+from typing import Optional
 
 import os
 import pathlib
