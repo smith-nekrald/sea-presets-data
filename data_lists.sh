@@ -51,5 +51,7 @@ artificial_sets=( ${artificial_small_sets[@]} ${artificial_medium_sets[@]} )
 maersk_sets=( ${maersk_small_sets[@]} ${maersk_medium_sets[@]} )
 
 dataset_list=( ${simple_sets[@]} ${artificial_sets[@]} ${maersk_sets[@]} )
+debug_dataset_list=( ${simple_sets[@]} )
+draft_dataset_list=( ${simple_sets[@]} ${artificial_sets[@]} )
 
 
