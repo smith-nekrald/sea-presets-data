@@ -113,13 +113,13 @@ def adjust_common(directory_address: str) -> None:
             if "DECLINE_COST_RATIO" in line:
                 splitted[1] = str(8.)
             if "HIRING_LOWER" in line:
-                splitted[1] = str(50.)
+                splitted[1] = str(160.)
             if "HIRING_UPPER" in line:
-                splitted[1] = str(100.)
+                splitted[1] = str(200.)
             if "OFF_HIRING_LOWER" in line:
-                splitted[1] = str(30.)
+                splitted[1] = str(120.)
             if "OFF_HIRING_UPPER" in line:
-                splitted[1] = str(60.)
+                splitted[1] = str(160.)
             if "LONG_RETURN_RATIO" in line:
                 splitted[1] = str(0.3)
             if "SPOT_RETURN_RATIO" in line:
