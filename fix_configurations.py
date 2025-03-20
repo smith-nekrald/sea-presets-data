@@ -342,11 +342,8 @@ for directory in os.listdir(script_root):
             raise RuntimeError("Unknown length!")
 
         if "maersk" in directory:
-            if vessels <= 3:
-                assign_samples(folder_address, 12)
-            elif vessels <= 4:
-                assign_samples(folder_address, 4)
-            else:
+            assign_samples(folder_address, 16)
+            if vessels >= 5:
                 assign_samples(folder_address, 1)
 
         elif "simple" in directory:
