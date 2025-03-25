@@ -288,7 +288,6 @@ def enchance_drift(directory_address: str, range_min: float, range_max: float,
             file_config.write(line)
 
 
-
 script_path: pathlib.Path = pathlib.Path(__file__)
 script_root: str = str(script_path.parent)
 
@@ -309,10 +308,10 @@ for directory in os.listdir(script_root):
                 adjust_pricing_scales(folder_address, 0.5, 0.45, 0.03)
         if "exponential" in directory:
             adjust_pricing_scales(folder_address, 0.2, 0.15, 0.01)
-            if "simple" in directory:
+            if "simple" in directory or "duty" in directory:
                 adjust_pricing_scales(folder_address, 0.5, 0.45, 0.01)
                 adjust_cost(folder_address, 3, 0.05)
-            if "artificial" in directory:
+            if "artificial" in directory or "shock" in directory:
                 adjust_pricing_scales(folder_address, 0.5, 0.45, 0.05)
                 adjust_cost(folder_address, 3, 0.03)
                 if "20_vessels_36" in directory:
@@ -346,10 +345,10 @@ for directory in os.listdir(script_root):
             if vessels >= 5:
                 assign_samples(folder_address, 1)
 
-        elif "simple" in directory:
+        elif "simple" in directory or "duty" in directory:
             assign_samples(folder_address, 25)
 
-        elif "artificial" in directory:
+        elif "artificial" in directory or "shock" in directory:
             if ports <= 20:
                 if "slow" in directory:
                     assign_samples(folder_address, 12)
